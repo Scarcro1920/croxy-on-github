@@ -75,8 +75,7 @@ function navigate(raw) {
         showError("Impossible de charger la page via le serveur PHP.");
     };
 
-    frame.src = "about:blank";
-    window.setTimeout(() => { frame.src = proxy; }, 50);
+    frame.src = proxy;
 }
 
 form.addEventListener("submit", event => {
