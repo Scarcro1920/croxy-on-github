@@ -2,7 +2,7 @@
 // Mets ici la même valeur que ACCESS_KEY dans ton fichier index.php.
 // IMPORTANT : cette clé sera visible publiquement dans le code du site.
 const API_URL = "https://phpserver.vastserve.com/index.php";
-const API_KEY = "REMPLACE_PAR_TA_CLE_ACCESS_KEY";
+const API_KEY = "publickey6795";
 
 const form = document.querySelector("#nav-form");
 const address = document.querySelector("#address");
