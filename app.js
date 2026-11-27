@@ -56,15 +56,27 @@ function navigate(raw) {
         + "?key=" + encodeURIComponent(API_KEY)
         + "&url=" + encodeURIComponent(target);
 
+    let loaded = false;
+    const loadTimeout = window.setTimeout(() => {
+        if (!loaded) showError("Le serveur PHP n'a pas terminé l'affichage après 20 secondes. Vérifie le fichier index.php sur VastServe.");
+    }, 20000);
+
     frame.onload = () => {
+        loaded = true;
+        window.clearTimeout(loadTimeout);
         state.hidden = true;
         frame.hidden = false;
         title.textContent = new URL(target).hostname;
         address.value = target;
     };
 
-    frame.onerror = () => showError("Impossible de charger la page via le serveur PHP.");
-    frame.src = proxy;
+    frame.onerror = () => {
+        window.clearTimeout(loadTimeout);
+        showError("Impossible de charger la page via le serveur PHP.");
+    };
+
+    frame.src = "about:blank";
+    window.setTimeout(() => { frame.src = proxy; }, 50);
 }
 
 form.addEventListener("submit", event => {
