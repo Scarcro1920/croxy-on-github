@@ -14,7 +14,7 @@ function normalizeUrl(value) {
     let url = value.trim();
     if (!url) throw new Error("Entre une adresse.");
 
-    if (!/^https?:\\/\\//i.test(url)) {
+    if (!/^https?:\/\//i.test(url)) {
         url = url.includes(".")
             ? "https://" + url
             : "https://www.google.com/search?q=" + encodeURIComponent(url);
